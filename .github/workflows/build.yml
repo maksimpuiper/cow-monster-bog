@@ -1,4 +1,5 @@
- - name: Download project
+steps:
+  - name: Checkout
     uses: actions/checkout@v4
 
   - name: Install Java 21
@@ -8,18 +9,18 @@
       java-version: '21'
 
   - name: Setup Gradle
-    uses: gradle/actions/setup-gradle@v6
+    uses: gradle/actions/setup-gradle@v4
     with:
       gradle-version: '8.12'
 
   - name: Extract project
-    run: unzip cow_portal_show_fabric_1.21.4_all_in_one_source.zip
+    run: unzip -o cow_portal_show_fabric_1.21.4_all_in_one_source.zip
 
   - name: Build mod
-    run: gradle -p cow_portal_show_fabric_1.21.4 build
+    run: gradle -p cow_portal_mod build
 
   - name: Upload JAR
     uses: actions/upload-artifact@v4
     with:
       name: Cow-Portal-Show-JAR
-      path: cow_portal_show_fabric_1.21.4/build/libs/*.jar
+      path: cow_portal_mod/build/libs/*.jar
